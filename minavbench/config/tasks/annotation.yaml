@@ -1,0 +1,108 @@
+# @package _global_
+
+habitat:
+  simulator:
+    type: Sim-v0
+    action_space_config: v1  # v0 只有move_forward, turn_left, turn_right
+    forward_step_size: 0.25
+    scene: data/scene_datasets/hm3d/val//00877-4ok3usBNeis/4ok3usBNeis.basis.glb
+    scene_dataset: ./data/scene_datasets/hm3d/hm3d_annotated_basis.scene_dataset_config.json
+    additional_object_paths: []
+    turn_angle: 30
+    tilt_angle: 30
+    default_agent_id: 0
+    debug_render: false
+    debug_render_robot: false
+    kinematic_mode: false
+    debug_render_goal: true
+    robot_joint_start_noise: 0.0
+    ctrl_freq: 120.0
+    ac_freq_ratio: 4
+    load_objs: false
+    hold_thresh: 0.15
+    grasp_impulse: 10000.0
+    agents:
+      main_agent:
+        height: 1.41
+        radius: 0.17
+        sim_sensors:
+          rgb_sensor:
+            type: HabitatSimRGBSensor
+            height: 512
+            width: 512
+            position:
+            - 0.0
+            - 1.31
+            - 0.0
+            orientation:
+            - 0.0
+            - 0.0
+            - 0.0
+            hfov: 90
+            sensor_subtype: PINHOLE
+            noise_model: None
+            noise_model_kwargs: {}
+          depth_sensor:
+            type: HabitatSimDepthSensor
+            height: 512
+            width: 512
+            position:
+            - 0.0
+            - 1.25
+            - 0.0
+            orientation:
+            - 0.0
+            - 0.0
+            - 0.0
+            hfov: 90
+            sensor_subtype: PINHOLE
+            noise_model: None
+            noise_model_kwargs: {}
+            min_depth: 0.0
+            max_depth: 10.0
+            normalize_depth: true
+          semantic_sensor:
+            type: HabitatSimSemanticSensor
+            height: 512
+            width: 512
+            position:
+            - 0.0
+            - 1.25
+            - 0.0
+            orientation:
+            - 0.0
+            - 0.0
+            - 0.0
+            hfov: 90
+            sensor_subtype: PINHOLE
+            noise_model: None
+            noise_model_kwargs: {}
+        is_set_start_state: false
+        start_position:
+        - 0.0
+        - 0.0
+        - 0.0
+        start_rotation:
+        - 0.0
+        - 0.0
+        - 0.0
+        - 1.0
+        # joint_start_noise: 0.1
+        # robot_urdf: data/robots/hab_fetch/robots/hab_fetch.urdf
+        # robot_type: FetchRobot
+        # ik_arm_urdf: data/robots/hab_fetch/robots/fetch_onlyarm.urdf
+    agents_order:
+    - main_agent
+    habitat_sim_v0:
+      gpu_device_id: 0
+      gpu_gpu: false
+      # allow_sliding: true
+      # frustum_culling: true
+      # enable_physics: false
+      # physics_config_file: ./data/default.physics_config.json
+      # leave_context_with_background_renderer: false
+      # enable_gfx_replay_save: false
+    ep_info: null
+    navmesh_settings:
+      agent_max_climb: 0.10 ## 对cell_height向下取整
+      cell_height: 0.05

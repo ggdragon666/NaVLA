@@ -1,0 +1,94 @@
+# @package _global_
+
+defaults:
+  - /habitat: habitat_config_base
+  - /habitat/simulator/agents@habitat.simulator.agents.main_agent: rgb_agent
+  - /habitat/task: task_config_base
+  - /habitat/task/actions:
+    - stop
+    - move_forward
+    - turn_left
+    - turn_right
+    # - look_up
+    # - look_down
+    # - subtask_stop
+  - /habitat/task/measurements:
+    - distance_to_goal
+    - success
+    - spl
+    - soft_spl
+    - distance_to_goal_reward
+  - /habitat/task/lab_sensors:
+    # - goat_goal_sensor
+    - compass_sensor
+    - gps_sensor
+    # - bert_instruction_sensor
+    # - pointgoal_with_gps_compass_sensor
+    - audio_sensor
+    # - cacheimage_sensor
+    # - current_subtask_sensor
+  - _self_
+
+habitat:
+  env_task: GymMinavEnv
+  environment:
+    max_episode_steps: 500
+
+  task:
+    type: Nav-v0
+    success_measure: success
+    reward_measure: distance_to_goal_reward
+
+    # actions:
+    #   subtask_stop:
+    #     type: SubtaskStopAction
+    
+    # lab_sensors:
+    #   goat_goal_sensor:
+    #     object_cache: /mnt/cephfs/home/lichanghao/project/NaVLA/minavbench/data/goat-assets/goal_cache/ovon/category_name_clip_embeddings.pkl
+    #     image_cache: /mnt/cephfs/home/lichanghao/project/NaVLA/minavbench/data/goat-assets/goal_cache/iin/train_embeddings/
+    #     image_cache_encoder: CLIP_goat
+    #     language_cache: /mnt/cephfs/home/lichanghao/project/NaVLA/minavbench/data/goat-assets/goal_cache/language_nav/train_instruction_clip_embeddings.pkl
+
+    measurements:
+      # distance_to_goal:
+        # type: GoatDistanceToGoal
+        # distance_to: "VIEW_POINTS"
+      # spl:
+      #   type: GoatSPL
+      # soft_spl:
+      #   type: GoatSoftSPL
+      success:
+        # type: GoatSuccess
+        success_distance: 3 
+
+  simulator:
+    type: MinavSim-v0
+    turn_angle: 30
+    tilt_angle: 30
+    # action_space_config: "v2-goat"
+    agents:
+      main_agent:
+        sim_sensors:
+          rgb_sensor:
+            width: 512
+            height: 512
+            hfov: 90
+            position: [0, 1.31, 0]
+          # depth_sensor:
+          #   width: 224
+          #   height: 224
+          #   hfov: 90
+          #   position: [0, 1.31, 0]
+        height: 1.41
+        radius: 0.17
+    habitat_sim_v0:
+      gpu_device_id: 0
+      allow_sliding: False
+  
+  dataset:
+    type: Minav-audiogoal
+    split: train
+    data_path: data/datasets/diff_bench/{split}/{split}.json.gz
+    scenes_dir: data/scene_datasets
+    content_scenes: ['*']

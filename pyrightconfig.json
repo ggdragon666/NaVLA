@@ -1,0 +1,12 @@
+{
+    "exclude": [
+        "minavbench/data",
+        "minavbench/third_party/minav-bench/data",
+        "minavbench",
+        "data",
+        "ckpt",
+        "**/data",
+        "**/tmp"
+    ],
+    "include": ["**/*.py"]
+}

@@ -1,0 +1,424 @@
+{
+    "habitat": {
+        "seed": 100,
+        "env_task": "GymMinavEnv",
+        "env_task_gym_dependencies": [],
+        "env_task_gym_id": "",
+        "environment": {
+            "max_episode_steps": 500,
+            "max_episode_seconds": 10000000,
+            "iterator_options": {
+                "cycle": true,
+                "shuffle": true,
+                "group_by_scene": true,
+                "num_episode_sample": -1,
+                "max_scene_repeat_episodes": -1,
+                "max_scene_repeat_steps": 10000,
+                "step_repetition_range": 0.2
+            }
+        },
+        "simulator": {
+            "type": "MinavSim-v0",
+            "action_space_config": "v0",
+            "action_space_config_arguments": {},
+            "forward_step_size": 0.25,
+            "create_renderer": false,
+            "requires_textures": true,
+            "auto_sleep": false,
+            "step_physics": true,
+            "concur_render": false,
+            "needs_markers": true,
+            "update_robot": true,
+            "scene": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+            "scene_dataset": "default",
+            "additional_object_paths": [],
+            "seed": "${habitat.seed}",
+            "turn_angle": 30,
+            "tilt_angle": 30,
+            "default_agent_id": 0,
+            "debug_render": false,
+            "debug_render_robot": false,
+            "kinematic_mode": false,
+            "debug_render_goal": true,
+            "robot_joint_start_noise": 0.0,
+            "ctrl_freq": 120.0,
+            "ac_freq_ratio": 4,
+            "load_objs": false,
+            "hold_thresh": 0.15,
+            "grasp_impulse": 10000.0,
+            "agents": {
+                "main_agent": {
+                    "height": 1.41,
+                    "radius": 0.17,
+                    "sim_sensors": {
+                        "rgb_sensor": {
+                            "type": "HabitatSimRGBSensor",
+                            "height": 480,
+                            "width": 640,
+                            "position": [
+                                0.0,
+                                1.31,
+                                0.0
+                            ],
+                            "orientation": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ],
+                            "hfov": 90,
+                            "sensor_subtype": "PINHOLE",
+                            "noise_model": "None",
+                            "noise_model_kwargs": {}
+                        },
+                        "depth_sensor": {
+                            "type": "HabitatSimDepthSensor",
+                            "height": 480,
+                            "width": 640,
+                            "position": [
+                                0.0,
+                                1.25,
+                                0.0
+                            ],
+                            "orientation": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ],
+                            "hfov": 90,
+                            "sensor_subtype": "PINHOLE",
+                            "noise_model": "None",
+                            "noise_model_kwargs": {},
+                            "min_depth": 0.0,
+                            "max_depth": 10.0,
+                            "normalize_depth": true
+                        },
+                        "semantic_sensor": {
+                            "type": "HabitatSimSemanticSensor",
+                            "height": 480,
+                            "width": 640,
+                            "position": [
+                                0.0,
+                                1.25,
+                                0.0
+                            ],
+                            "orientation": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ],
+                            "hfov": 90,
+                            "sensor_subtype": "PINHOLE",
+                            "noise_model": "None",
+                            "noise_model_kwargs": {}
+                        }
+                    },
+                    "is_set_start_state": false,
+                    "start_position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "joint_start_noise": 0.1,
+                    "robot_urdf": "data/robots/hab_fetch/robots/hab_fetch.urdf",
+                    "robot_type": "FetchRobot",
+                    "ik_arm_urdf": "data/robots/hab_fetch/robots/fetch_onlyarm.urdf"
+                }
+            },
+            "agents_order": [
+                "main_agent"
+            ],
+            "habitat_sim_v0": {
+                "gpu_device_id": 0,
+                "gpu_gpu": false,
+                "allow_sliding": true,
+                "frustum_culling": true,
+                "enable_physics": false,
+                "physics_config_file": "./data/default.physics_config.json",
+                "leave_context_with_background_renderer": false,
+                "enable_gfx_replay_save": false
+            },
+            "ep_info": null,
+            "navmesh_settings": {
+                "agent_max_climb": 0.2,
+                "cell_height": 0.2
+            },
+            "audio_settings": {
+                "audio_position": [],
+                "audio_source": "",
+                "rir_sampling_rate": 16000,
+                "use_audio": true
+            }
+        },
+        "task": {
+            "reward_measure": "distance_to_goal_reward",
+            "success_measure": "success",
+            "success_reward": 2.5,
+            "slack_reward": -0.01,
+            "end_on_success": false,
+            "type": "Nav-v0",
+            "lab_sensors": {
+                "vla_instruction_sensor": {
+                    "type": "VLAInstructionSensor"
+                },
+                "vla_audio_sensor": {
+                    "type": "VLAAudioSensor"
+                },
+                "sensor_pose_sensor": {
+                    "type": "SensorPoseSensor"
+                }
+            },
+            "measurements": {
+                "distance_to_goal": {
+                    "type": "DistanceToGoal",
+                    "distance_to": "POINT"
+                },
+                "success": {
+                    "type": "Success",
+                    "success_distance": 3.0
+                },
+                "spl": {
+                    "type": "SPL"
+                },
+                "soft_spl": {
+                    "type": "SoftSPL"
+                },
+                "distance_to_goal_reward": {
+                    "type": "DistanceToGoalReward"
+                },
+                "top_down_map": {
+                    "type": "TopDownMap",
+                    "max_episode_steps": 1000,
+                    "map_padding": 3,
+                    "map_resolution": 1024,
+                    "draw_source": true,
+                    "draw_border": true,
+                    "draw_shortest_path": true,
+                    "draw_view_points": true,
+                    "draw_goal_positions": true,
+                    "draw_goal_aabbs": true,
+                    "fog_of_war": {
+                        "draw": true,
+                        "visibility_dist": 5.0,
+                        "fov": 90
+                    }
+                },
+                "oracle_success": {
+                    "type": "OracleSuccess",
+                    "success_distance": 3.0
+                },
+                "position": {
+                    "type": "Position"
+                },
+                "path_length": {
+                    "type": "PathLength"
+                },
+                "steps_taken": {
+                    "type": "StepsTaken"
+                }
+            },
+            "goal_sensor_uuid": "pointgoal",
+            "count_obj_collisions": true,
+            "settle_steps": 5,
+            "constraint_violation_ends_episode": true,
+            "constraint_violation_drops_object": false,
+            "force_regenerate": false,
+            "should_save_to_cache": false,
+            "must_look_at_targ": true,
+            "object_in_hand_sample_prob": 0.167,
+            "min_start_distance": 3.0,
+            "render_target": true,
+            "physics_stability_steps": 1,
+            "num_spawn_attempts": 200,
+            "spawn_max_dists_to_obj": 2.0,
+            "base_angle_noise": 0.523599,
+            "ee_sample_factor": 0.2,
+            "ee_exclude_region": 0.0,
+            "base_noise": 0.05,
+            "spawn_region_scale": 0.2,
+            "joint_max_impulse": -1.0,
+            "desired_resting_position": [
+                0.5,
+                0.0,
+                1.0
+            ],
+            "use_marker_t": true,
+            "cache_robot_init": false,
+            "success_state": 0.0,
+            "easy_init": false,
+            "should_enforce_target_within_reach": false,
+            "task_spec_base_path": "habitat/task/rearrange/pddl/",
+            "task_spec": "",
+            "pddl_domain_def": "replica_cad",
+            "obj_succ_thresh": 0.3,
+            "enable_safe_drop": false,
+            "art_succ_thresh": 0.15,
+            "robot_at_thresh": 2.0,
+            "filter_nav_to_tasks": [],
+            "actions": {
+                "stop": {
+                    "type": "StopAction"
+                },
+                "move_forward": {
+                    "type": "MoveForwardAction"
+                },
+                "turn_left": {
+                    "type": "TurnLeftAction"
+                },
+                "turn_right": {
+                    "type": "TurnRightAction"
+                },
+                "look_up": {
+                    "type": "LookUpAction"
+                },
+                "look_down": {
+                    "type": "LookDownAction"
+                }
+            }
+        },
+        "dataset": {
+            "type": "Minav",
+            "split": "val_seen",
+            "scenes_dir": "data/scene_datasets",
+            "content_scenes": [
+                "*"
+            ],
+            "data_path": "data/datasets/diff_bench/{split}/{split}.json.gz"
+        },
+        "gym": {
+            "auto_name": "",
+            "obs_keys": null,
+            "action_keys": null,
+            "achieved_goal_keys": [],
+            "desired_goal_keys": []
+        }
+    },
+    "eval": {
+        "identification": "minavbench",
+        "split": "val_unseen",
+        "early_stop_rotation": 100,
+        "early_stop_steps": 500
+    },
+    "BLIP2_MODEL_DIR": "model/baselines/CA-Nav-code/data/blip2/blip2_model.pt",
+    "BLIP2_TEXT_PROCESSORS_DIR": "model/baselines/CA-Nav-code/data/blip2/blip2_text_processors.pt",
+    "BLIP2_VIS_PROCESSORS_DIR": "model/baselines/CA-Nav-code/data/blip2/blip2_vis_processors.pt",
+    "VQA_MODEL_DIR": "model/baselines/CA-Nav-code/data/vqa/vqa_model.pt",
+    "VQA_TEXT_PROCESSORS_DIR": "model/baselines/CA-Nav-code/data/vqa/vqa_text_processors.pt",
+    "VQA_VIS_PROCESSORS_DIR": "model/baselines/CA-Nav-code/data/vqa/vqa_vis_processors.pt",
+    "TORCH_GPU_ID": 0,
+    "SIMULATOR_GPU_IDS": [
+        0
+    ],
+    "TORCH_GPU_IDS": [
+        0
+    ],
+    "GPU_NUMBERS": 1,
+    "NUM_ENVIRONMENTS": 1,
+    "TENSORBOARD_DIR": "tmp/eval/eval_ca/tensorboard",
+    "CHECKPOINT_FOLDER": "tmp/eval/eval_ca/checkpoints/",
+    "EVAL_CKPT_PATH_DIR": "tmp/eval/eval_ca/checkpoints/",
+    "RESULTS_DIR": "tmp/eval/eval_ca/log/",
+    "VIDEO_DIR": "tmp/eval/eval_ca/video",
+    "BASE_TASK_CONFIG_PATH": "habitat_extensions/config/zs_vlnce_task.yaml",
+    "KEYBOARD_CONTROL": 0,
+    "SENSORS": [
+        "RGB_SENSOR",
+        "DEPTH_SENSOR"
+    ],
+    "MAP": {
+        "AGENT_HEIGHT": 0.88,
+        "BOX_THRESHOLD": 0.25,
+        "CAT_PRED_THRESHOLD": 5.0,
+        "CENTER_RESET_STEPS": 25,
+        "DEVICE": 0,
+        "DU_SCALE": 1,
+        "EXP_PRED_THRESHOLD": 1.0,
+        "FRAME_HEIGHT": 120,
+        "FRAME_WIDTH": 160,
+        "GLOBAL_DOWNSCALING": 2,
+        "GROUNDING_DINO_CHECKPOINT_PATH": "model/baselines/CA-Nav-code/data/grounded_sam/groundingdino_swint_ogc.pth",
+        "GROUNDING_DINO_CONFIG_PATH": "model/baselines/CA-Nav-code/data/grounded_sam/GroundingDINO_SwinT_OGC.py",
+        "HFOV": 79,
+        "MAP_PRED_THRESHOLD": 1.0,
+        "MAP_RESOLUTION": 5,
+        "MAP_SIZE_CM": 2400,
+        "MAX_SEM_CATEGORIES": 16,
+        "MIN_Z": 2,
+        "NUM_ENVIRONMENTS": 1,
+        "PRINT_IMAGES": false,
+        "REPVITSAM": 1,
+        "RESULTS_DIR": "tmp/eval/eval_ca/log",
+        "RepViTSAM_CHECKPOINT_PATH": "model/baselines/CA-Nav-code/data/grounded_sam/repvit_sam.pt",
+        "SAM_CHECKPOINT_PATH": "model/baselines/CA-Nav-code/data/grounded_sam/sam_vit_h_4b8939.pth",
+        "SAM_ENCODER_VERSION": "vit_h",
+        "TEXT_THRESHOLD": 0.25,
+        "VISION_RANGE": 100,
+        "VISUALIZE": false
+    },
+    "EVAL": {
+        "CHANGE_THRESHOLD": -0.03,
+        "DECISION_THRESHOLD": 0.4,
+        "EPISODE_COUNT": 5000,
+        "FMM_GOAL_THRESHOLD": 1.0,
+        "FMM_WAYPOINT_THRESHOLD": 2.0,
+        "MAX_CONSTRAINT_STEPS": 25,
+        "MIN_CONSTRAINT_STEPS": 10,
+        "SAVE_RESULTS": true,
+        "SCORE_THRESHOLD": 0.5,
+        "SPLIT": "val_unseen",
+        "USE_CKPT_CONFIG": false,
+        "VALUE_THRESHOLD": 0.3
+    },
+    "TASK_CONFIG": {
+        "ENVIRONMENT": {
+            "MAX_EPISODE_SECONDS": 10000000,
+            "MAX_EPISODE_STEPS": 250
+        },
+        "SIMULATOR": {
+            "ACTION_SPACE_CONFIG": "v1",
+            "AGENT_0": {
+                "SENSORS": [
+                    "RGB_SENSOR",
+                    "DEPTH_SENSOR"
+                ],
+                "HEIGHT": 0.88,
+                "RADIUS": 0.1
+            },
+            "FORWARD_STEP_SIZE": 0.25,
+            "TURN_ANGLE": 30,
+            "HABITAT_SIM_V0": {
+                "GPU_DEVICE_ID": 0,
+                "ALLOW_SLIDING": true
+            },
+            "RGB_SENSOR": {
+                "WIDTH": 640,
+                "HEIGHT": 480,
+                "HFOV": 79,
+                "POSITION": [
+                    0,
+                    0.88,
+                    0
+                ],
+                "TYPE": "HabitatSimRGBSensor"
+            },
+            "DEPTH_SENSOR": {
+                "WIDTH": 640,
+                "HEIGHT": 480,
+                "HFOV": 79,
+                "MIN_DEPTH": 0.5,
+                "MAX_DEPTH": 5.0,
+                "POSITION": [
+                    0,
+                    0.88,
+                    0
+                ]
+            },
+            "TYPE": "Sim-v1"
+        }
+    }
+}

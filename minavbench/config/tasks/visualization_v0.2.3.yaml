@@ -1,0 +1,100 @@
+# @package _global_
+
+defaults:
+  - /habitat: habitat_config_base
+  - /habitat/simulator/agents@habitat.simulator.agents.main_agent: rgbds_agent
+  - /habitat/task: task_config_base
+  - /habitat/task/actions:
+    # - stop
+    - move_forward
+    - turn_left
+    - turn_right
+    # - look_up
+    # - look_down
+    # - subtask_stop
+  - /habitat/task/measurements:
+    - distance_to_goal
+    - success
+    - spl
+    - soft_spl
+    - goat_distance_to_goal_reward
+    - top_down_map
+  - /habitat/task/lab_sensors:
+    - goat_goal_sensor
+    - compass_sensor
+    - gps_sensor
+    - current_subtask_sensor  ## current subtask type (0: object, 1: description, 2: image)
+  - _self_
+
+habitat:
+  env_task: GymGoatEnv
+  environment:
+    max_episode_steps: 500
+    iterator_options:
+      cycle: true
+      shuffle: false
+      group_by_scene: true
+
+  task:
+    type: Goat-v1
+    success_measure: success
+    reward_measure: goat_distance_to_goal_reward
+
+    actions:
+      subtask_stop:
+        type: SubtaskStopAction
+    
+    lab_sensors:
+      goat_goal_sensor:
+        object_cache: data/goat-assets/goal_cache/ovon/category_name_clip_embeddings.pkl
+        image_cache: data/goat-assets/goal_cache/iin/train_embeddings/
+        image_cache_encoder: CLIP_goat
+        language_cache: data/goat-assets/goal_cache/language_nav/train_instruction_clip_embeddings.pkl
+
+    measurements:
+      distance_to_goal:
+        type: GoatDistanceToGoal
+        distance_to: "VIEW_POINTS"
+      spl:
+        type: GoatSPL
+      soft_spl:
+        type: GoatSoftSPL
+      success:
+        type: GoatSuccess
+        success_distance: 0.25 
+      top_down_map:
+        type: GoatTopDownMap
+        draw_shortest_path: false
+        # draw_border: false
+        # draw_view_points: false
+        # map_resolution: 640
+
+
+  simulator:
+    type: GOATSim-v0
+    turn_angle: 30
+    tilt_angle: 30
+    action_space_config: "v0"
+    agents:
+      main_agent:
+        sim_sensors:
+          rgb_sensor:
+            # width: 360
+            # height: 360
+            hfov: 90
+            position: [0, 1.31, 0]
+        height: 1.41
+        radius: 0.17
+    habitat_sim_v0:
+      gpu_device_id: 0
+      allow_sliding: true
+    # navmesh_settings:
+    #   agent_max_climb: 0.15
+    #   cell_height: 0.2
+  
+  dataset:
+    type: Goat-v1
+    split: train
+    data_path: data/datasets/goat_bench/v1/{split}/{split}.json.gz
+    content_scenes: ['*']
+    # episodes_allowed: ['*']

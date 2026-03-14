@@ -1,0 +1,204 @@
+# @package _global_
+# 注：基于minav.yaml，加了eval字段
+defaults:
+  - /habitat: habitat_config_base
+  - /habitat/simulator/agents@habitat.simulator.agents.main_agent: rgbds_agent
+  - /habitat/task: task_config_base
+  - /habitat/task/actions:
+    - stop
+    - move_forward
+    - turn_left
+    - turn_right
+    - look_up
+    - look_down
+    # - subtask_stop
+  - /habitat/task/measurements:
+    - distance_to_goal
+    - success
+    - spl
+    - soft_spl
+    - distance_to_goal_reward
+    - top_down_map
+    - oracle_success
+  - /habitat/task/lab_sensors:
+    # - goat_goal_sensor
+    # - compass_sensor
+    # - gps_sensor
+    - vla_instruction_sensor
+    - vla_audio_sensor
+    - sensor_pose_sensor
+    # - current_subtask_sensor
+  - _self_
+
+habitat:
+  env_task: GymMinavEnv
+  environment:
+    max_episode_steps: 500
+
+  task:
+    type: Nav-v0
+    success_measure: success
+    reward_measure: distance_to_goal_reward
+
+    # actions:
+    #   subtask_stop:
+    #     type: SubtaskStopAction
+    
+    # lab_sensors:
+    #   goat_goal_sensor:
+    #     object_cache: /mnt/cephfs/home/lichanghao/project/NaVLA/minavbench/data/goat-assets/goal_cache/ovon/category_name_clip_embeddings.pkl
+    #     image_cache: /mnt/cephfs/home/lichanghao/project/NaVLA/minavbench/data/goat-assets/goal_cache/iin/train_embeddings/
+    #     image_cache_encoder: CLIP_goat
+    #     language_cache: /mnt/cephfs/home/lichanghao/project/NaVLA/minavbench/data/goat-assets/goal_cache/language_nav/train_instruction_clip_embeddings.pkl
+
+    measurements:
+      # distance_to_goal:
+        # type: GoatDistanceToGoal
+        # distance_to: "VIEW_POINTS"
+      # spl:
+      #   type: GoatSPL
+      # soft_spl:
+      #   type: GoatSoftSPL
+      success:
+        # type: GoatSuccess
+        success_distance: 3.0
+      position:
+        type: Position
+      path_length:
+        type: PathLength
+      steps_taken:
+        type: StepsTaken
+      oracle_success:
+        type: OracleSuccess
+        success_distance: 3.0
+
+  simulator:
+    type: MinavSim-v0
+    turn_angle: 30
+    tilt_angle: 30
+    # action_space_config: "v2-goat"
+    agents:
+      main_agent:
+        sim_sensors:
+          rgb_sensor:
+            # width: 360
+            # height: 640
+            hfov: 90
+            position: [0, 1.31, 0]
+        height: 1.41
+        radius: 0.17
+    habitat_sim_v0:
+      gpu_device_id: 0
+      allow_sliding: True
+  
+  dataset:
+    type: Minav
+    split: val_seen
+    data_path: data/datasets/diff_bench/{split}/{split}.json.gz # 设定episode路径
+    scenes_dir: data/scene_datasets
+    content_scenes: ['*']
+
+eval:
+  identification: minavbench
+  split: val_unseen
+  early_stop_rotation: 100 # 原地转圈次数
+  early_stop_steps: 500  # 最大steps数
+
+
+BLIP2_MODEL_DIR: model/baselines/CA-Nav-code/data/blip2/blip2_model.pt
+BLIP2_TEXT_PROCESSORS_DIR: model/baselines/CA-Nav-code/data/blip2/blip2_text_processors.pt
+BLIP2_VIS_PROCESSORS_DIR: model/baselines/CA-Nav-code/data/blip2/blip2_vis_processors.pt
+
+VQA_MODEL_DIR: model/baselines/CA-Nav-code/data/vqa/vqa_model.pt
+VQA_TEXT_PROCESSORS_DIR: model/baselines/CA-Nav-code/data/vqa/vqa_text_processors.pt
+VQA_VIS_PROCESSORS_DIR: model/baselines/CA-Nav-code/data/vqa/vqa_vis_processors.pt
+
+TORCH_GPU_ID: 0
+SIMULATOR_GPU_IDS: [0]
+TORCH_GPU_IDS: [0]
+GPU_NUMBERS: 1
+NUM_ENVIRONMENTS: 1
+TENSORBOARD_DIR: tmp/eval/eval_ca/tensorboard
+CHECKPOINT_FOLDER: tmp/eval/eval_ca/checkpoints/
+EVAL_CKPT_PATH_DIR: tmp/eval/eval_ca/checkpoints/
+RESULTS_DIR: tmp/eval/eval_ca/log/
+VIDEO_DIR: tmp/eval/eval_ca/video
+BASE_TASK_CONFIG_PATH: habitat_extensions/config/zs_vlnce_task.yaml
+KEYBOARD_CONTROL: 0
+
+SENSORS: ['RGB_SENSOR', 'DEPTH_SENSOR']
+
+MAP:
+  AGENT_HEIGHT: 0.88
+  BOX_THRESHOLD: 0.25
+  CAT_PRED_THRESHOLD: 5.0
+  CENTER_RESET_STEPS: 25
+  DEVICE: 0
+  DU_SCALE: 1
+  EXP_PRED_THRESHOLD: 1.0
+  FRAME_HEIGHT: 120
+  FRAME_WIDTH: 160
+  GLOBAL_DOWNSCALING: 2
+  GROUNDING_DINO_CHECKPOINT_PATH: model/baselines/CA-Nav-code/data/grounded_sam/groundingdino_swint_ogc.pth
+  GROUNDING_DINO_CONFIG_PATH: model/baselines/CA-Nav-code/data/grounded_sam/GroundingDINO_SwinT_OGC.py
+  HFOV: 79
+  MAP_PRED_THRESHOLD: 1.0
+  MAP_RESOLUTION: 5
+  MAP_SIZE_CM: 2400
+  MAX_SEM_CATEGORIES: 16
+  MIN_Z: 2
+  NUM_ENVIRONMENTS: 1
+  PRINT_IMAGES: false
+  REPVITSAM: 1
+  RESULTS_DIR: tmp/eval/eval_ca/log
+  RepViTSAM_CHECKPOINT_PATH: model/baselines/CA-Nav-code/data/grounded_sam/repvit_sam.pt
+  SAM_CHECKPOINT_PATH: model/baselines/CA-Nav-code/data/grounded_sam/sam_vit_h_4b8939.pth
+  SAM_ENCODER_VERSION: vit_h
+  TEXT_THRESHOLD: 0.25
+  VISION_RANGE: 100
+  VISUALIZE: false
+
+EVAL:
+  CHANGE_THRESHOLD: -0.03
+  DECISION_THRESHOLD: 0.4
+  EPISODE_COUNT: 5000
+  FMM_GOAL_THRESHOLD: 1.0
+  FMM_WAYPOINT_THRESHOLD: 2.0
+  MAX_CONSTRAINT_STEPS: 25
+  MIN_CONSTRAINT_STEPS: 10
+  SAVE_RESULTS: true
+  SCORE_THRESHOLD: 0.5
+  SPLIT: val_unseen
+  USE_CKPT_CONFIG: false
+  VALUE_THRESHOLD: 0.3
+
+TASK_CONFIG:
+  ENVIRONMENT:
+    MAX_EPISODE_SECONDS: 10000000
+    MAX_EPISODE_STEPS: 250
+  SIMULATOR:
+    ACTION_SPACE_CONFIG: v1
+    AGENT_0:
+      SENSORS: [RGB_SENSOR, DEPTH_SENSOR]
+      HEIGHT: 0.88
+      RADIUS: 0.1
+    FORWARD_STEP_SIZE: 0.25
+    TURN_ANGLE: 30
+    HABITAT_SIM_V0:
+      GPU_DEVICE_ID: 0
+      ALLOW_SLIDING: True
+    RGB_SENSOR:
+      WIDTH: 640
+      HEIGHT: 480
+      HFOV: 79
+      POSITION: [0, 0.88, 0]
+      TYPE: HabitatSimRGBSensor
+    DEPTH_SENSOR:
+      WIDTH: 640
+      HEIGHT: 480
+      HFOV: 79
+      MIN_DEPTH: 0.5
+      MAX_DEPTH: 5.0
+      POSITION: [0, 0.88, 0]
+    TYPE:
+      Sim-v1
